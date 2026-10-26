@@ -1,0 +1,38 @@
+[
+  {
+    "bookSourceName": "尚睿小说(手机版) m.xyphp.net",
+    "bookSourceUrl": "https://m.xyphp.net",
+    "bookSourceGroup": "小说 书源",
+    "bookSourceType": 0,
+    "enabled": true,
+    "header": "{\"User-Agent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 14_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.0 Mobile/15E148 Safari/604.1\"}",
+    "enabledCookieJar": true,
+    "searchUrl": "/user/search.html?q={{key}}",
+    "ruleSearch": {
+      "bookList": "@js:var s=String(result);if(s.indexOf('tpl-search')>=0){var p=[];var re=/var *([A-Za-z_$][A-Za-z0-9_$]*) *= *\"([^\"]*)\"/g;var m;while((m=re.exec(s))){p.push(m[1]+'='+encodeURIComponent(m[2]))}var resp='';try{resp=java.post(baseUrl+'/api/search','q='+encodeURIComponent(key)+'&'+p.join('&'),{'X-Requested-With':'XMLHttpRequest','Referer':baseUrl+'/user/search.html'})}catch(e){return []}var q=resp.indexOf('{\"code\"');if(q<0)return [];var j=JSON.parse(resp.slice(q));return (j.data&&j.data.search)||[]}var out=[];var els=java.getElements('.hot_sale');for(var k=0;k<els.size();k++){var h=String(els.get(k));var u=(h.match(/href=\"([^\"]*reader[^\"]*)\"/)||[])[1]||'';var t=(h.match(/class=\"title\">([^<]*)</)||[])[1]||'';var a=(h.match(/class=\"author\">([^<]*)</)||[])[1]||'';var c=(h.match(/src=\"([^\"]*)\"/)||[])[1]||'';var r=(h.match(/class=\"review\">([^]*?)[/]p>/)||[])[1]||'';out.push({title:t,author:a.replace(/^作者：/,''),book_list_url:u,cover:c,intro:r.replace(/<[^>]*>/g,'').replace(/^[^]*?简介：/,'').trim()})}return out",
+      "name": "$.title##[《》]",
+      "author": "$.author",
+      "bookUrl": "$.book_list_url",
+      "intro": "$.intro",
+      "coverUrl": "$.cover"
+    },
+    "ruleBookInfo": {
+      "name": "meta[property=\"og:novel:book_name\"]@content||h1@text",
+      "author": "meta[property=\"og:novel:author\"]@content",
+      "kind": "meta[property=\"og:novel:category\"]@content",
+      "lastChapter": "meta[property=\"og:novel:latest_chapter_name\"]@content",
+      "intro": "meta[property=\"og:description\"]@content",
+      "coverUrl": "meta[property=\"og:image\"]@content",
+      "tocUrl": "meta[property=\"og:novel:read_url\"]@content"
+    },
+    "ruleToc": {
+      "chapterList": "div.chapter li",
+      "chapterName": "a@text",
+      "chapterUrl": "a@href"
+    },
+    "ruleContent": {
+      "content": "#nr1@html"
+    },
+    "exploreUrl": "玄幻::/leixing/1/\n武侠::/leixing/2/\n都市::/leixing/3/\n历史::/leixing/4/\n科幻::/leixing/5/\n网游::/leixing/6/\n其他::/leixing/7/\n全本::/quanben/"
+  }
+]

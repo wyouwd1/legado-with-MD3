@@ -1,0 +1,60 @@
+[
+  {
+    "bookSourceName": "Feius",
+    "bookSourceType": 0,
+    "bookSourceUrl": "https://book.feius.live",
+    "customOrder": 3,
+    "enabled": true,
+    "enabledCookieJar": true,
+    "enabledExplore": true,
+    "exploreScreen": "",
+    "exploreUrl": "玄幻奇幻::/book/searchByPage?keyword=&catId=1&curr={{page}}&limit=10\n武侠仙侠::/book/searchByPage?keyword=&catId=2&curr={{page}}&limit=10\n都市言情::/book/searchByPage?keyword=&catId=3&curr={{page}}&limit=10\n历史军事::/book/searchByPage?keyword=&catId=4&curr={{page}}&limit=10\n科幻灵异::/book/searchByPage?keyword=&catId=5&curr={{page}}&limit=10\n网游竞技::/book/searchByPage?keyword=&catId=6&curr={{page}}&limit=10\n女生频道::/book/searchByPage?keyword=&catId=7&curr={{page}}&limit=10\n",
+    "header": "{\"User-Agent\":\"Mozilla/5.0 (Linux; Android 16; Pixel 10 Pro Build/CP1A.260405.005) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.7680.177 Mobile Safari/537.36\"}",
+    "lastUpdateTime": "1786334549743",
+    "respondTime": 180000,
+    "ruleBookInfo": {
+      "author": "#bookAuthor@text",
+      "coverUrl": "meta[property='og:image']@content",
+      "intro": "script[type='application/ld+json']@html@js:JSON.parse(result).description",
+      "kind": "class.book-cat-badge.0@text",
+      "name": "#bookName@text",
+      "tocUrl": "#allIndexLink@href",
+      "wordCount": "#bookWordCount@text"
+    },
+    "ruleContent": {
+      "content": ".readChapterAppendBody@html"
+    },
+    "ruleExplore": {
+      "author": "authorName",
+      "bookList": "$.data.list[*]",
+      "bookUrl": "$.id@js:'/book/' + result + '.html'",
+      "coverUrl": "picUrl",
+      "intro": "bookDesc",
+      "kind": "catName",
+      "lastChapter": "lastIndexName",
+      "name": "bookName",
+      "wordCount": "wordCount"
+    },
+    "ruleSearch": {
+      "author": "authorName",
+      "bookList": "$.data.list[*]",
+      "bookUrl": "$.id@js:'/book/' + result + '.html'",
+      "checkKeyWord": "系统",
+      "coverUrl": "picUrl",
+      "intro": "bookDesc",
+      "kind": "catName",
+      "lastChapter": "lastIndexName",
+      "name": "bookName",
+      "wordCount": "wordCount"
+    },
+    "ruleToc": {
+      "chapterList": "#bookIndexList li",
+      "chapterName": "a@text##\\[.*?\\]",
+      "chapterUrl": "a@href",
+      "isVip": "a i:contains([vip])",
+      "nextTocUrl": "#indexPager a:contains(下一页)@href"
+    },
+    "searchUrl": "https://book.feius.live/book/searchByPage?keyword={{key}}&curr={{page}}&limit=10",
+    "weight": 0
+  }
+]
