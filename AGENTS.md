@@ -3,6 +3,8 @@
 本文件定义仓库级不变量。专项流程放在 `.agents/skills/`，长期方案放在 `docs/dev/`
 ；不要把临时任务、讨论过程或一次性结论继续堆进本文件。
 
+> 2026-12-16 清理：旧 `CLAUDE.md` 已归档至 [docs/archive/CLAUDE-legacy-20261216.md](./docs/archive/CLAUDE-legacy-20261216.md)（Compose/Koin 历史细节；与现状冲突时以本文件与 `.agents/skills/` 为准）。
+
 ## 资料优先级
 
 执行任务前按以下顺序建立上下文：
